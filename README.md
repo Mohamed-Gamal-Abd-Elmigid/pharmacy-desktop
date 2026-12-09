@@ -32,13 +32,17 @@ Sample Arabic products, batches, suppliers, and customers are seeded on first ru
 
 ### Requirements
 
-- Node.js 20+
+- **Node.js 20 LTS** (required). Do **not** use Node 26 — `better-sqlite3` native builds often fail there. Use `nvm use 20` / `fnm use 20` or download from https://nodejs.org (20.x LTS).
+- Supported range: `>=20 <23` (see `package.json` `engines`)
 - npm 10+
-- Build tools for native modules (`better-sqlite3`) — on Windows: Visual Studio Build Tools; on Linux: `build-essential` + Python
+- Build tools for native modules (`better-sqlite3`) — on Windows: Visual Studio Build Tools; on macOS: Xcode CLT; on Linux: `build-essential` + Python
 
 ### Install & run
 
 ```bash
+# ensure Node 20 LTS (not 26)
+node -v   # should print v20.x
+
 npm install
 npm run dev
 ```
