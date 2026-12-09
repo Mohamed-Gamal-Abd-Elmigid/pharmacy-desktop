@@ -1,3 +1,104 @@
-# New repo
+# صيدلية برو / Pharmacy Pro
 
-This repo was created by a Cursor cloud agent.
+Offline-first Windows pharmacy desktop app (Arabic RTL) for a **single pharmacy**.
+
+**Stack:** Electron · React · TypeScript · SQLite (`better-sqlite3`)
+
+## Features
+
+- POS / sales / returns / hold invoices
+- Products, barcodes, batches, expiry & reorder alerts
+- Purchasing, suppliers, shortage notebook, reorder suggestions
+- Customers, credit/debts, simple loyalty points
+- Expenses & simple P&L summary
+- User roles (admin / pharmacist / cashier) & cashier shifts
+- Reports: sales, profit, stock, expiry
+- Local backup/restore + optional **AES-256 encrypted** backup to a Google Drive sync folder
+- No mandatory subscription lock — works fully offline
+
+## Demo logins
+
+| User | PIN | Role |
+|------|-----|------|
+| `admin` | `1234` | مدير |
+| `pharma` | `1111` | صيدلي |
+| `cashier` | `2222` | كاشير |
+
+Sample Arabic products, batches, suppliers, and customers are seeded on first run.
+
+---
+
+## Development
+
+### Requirements
+
+- Node.js 20+
+- npm 10+
+- Build tools for native modules (`better-sqlite3`) — on Windows: Visual Studio Build Tools; on Linux: `build-essential` + Python
+
+### Install & run
+
+```bash
+npm install
+npm run dev
+```
+
+### Typecheck
+
+```bash
+npm run typecheck
+```
+
+### Build renderer + main (no installer)
+
+```bash
+npm run build
+```
+
+---
+
+## Windows package (.exe / .zip)
+
+```bash
+npm install
+npm run dist
+```
+
+Outputs under `release/`:
+
+| Artifact | Notes |
+|----------|--------|
+| `PharmacyPro-Setup-<version>.exe` | NSIS installer (best built on **Windows**; on Linux needs full wine32) |
+| `PharmacyPro-Setup-<version>.zip` | Portable unpacked app (works from Linux CI without wine32) |
+| `win-unpacked/` | Unpacked `صيدلية برو.exe` tree |
+
+Directory-only package:
+
+```bash
+npm run dist:dir
+```
+
+> `postinstall` runs `electron-builder install-app-deps` so `better-sqlite3` matches the Electron ABI.
+
+---
+
+## Backup / Google Drive
+
+1. **Local:** Settings → Backup → choose USB/external folder → «نسخ احتياطي الآن». Restore from `.db`.
+2. **Optional Drive:** Install [Google Drive for Desktop](https://www.google.com/drive/download/), pick the synced folder, set an encryption password, save `.phb` (AES-256-GCM). Restore with the same password. No cloud API key required — file sync handles upload.
+
+Database path (runtime): Electron `userData/data/pharmacy.db`.
+
+---
+
+## Project layout
+
+```
+src/main/          Electron main + SQLite services + IPC
+src/preload/       contextBridge API (`window.pharmacy`)
+src/renderer/      React Arabic RTL UI
+```
+
+## License
+
+MIT

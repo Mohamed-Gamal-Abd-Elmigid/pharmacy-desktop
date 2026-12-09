@@ -1,0 +1,27 @@
+appId: com.pharmacy.desktop
+productName: صيدلية برو
+copyright: Copyright © 2026
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - resources/**/*
+win:
+  # signAndEditExecutable needs wine32 when building on Linux; disable for CI/Linux packaging.
+  # Re-enable on a Windows build machine for full version-resource stamping.
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+  artifactName: PharmacyPro-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: صيدلية برو
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
