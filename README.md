@@ -47,6 +47,25 @@ npm install
 npm run dev
 ```
 
+`electron` is listed under `devDependencies`. `postinstall` downloads the Electron binary (`node_modules/electron/install.js`) then rebuilds native modules for Electron.
+
+#### If you see `Error: Electron uninstall`
+
+The Electron package is present but its binary failed to download (slow network / China / mirror). Fix:
+
+```bash
+# optional: use a mirror before install (example: npmmirror)
+export ELECTRON_MIRROR="https://npmmirror.com/mirrors/electron/"
+# or: export ELECTRON_MIRROR="https://cdn.npmmirror.com/binaries/electron/"
+
+npm run electron:install
+# same as: node node_modules/electron/install.js
+
+npm run dev
+```
+
+Then retry `npm install` if needed so `postinstall` completes cleanly.
+
 ### Typecheck
 
 ```bash
